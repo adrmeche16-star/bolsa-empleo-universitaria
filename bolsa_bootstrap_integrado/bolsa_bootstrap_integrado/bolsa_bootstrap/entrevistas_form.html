@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <title>Agendar y Evaluar Entrevista - Bolsa de Empleo Universitaria</title>
+</head>
+
+<body>
+
+    <header>
+        <h2>Bolsa de Empleo Universitaria</h2>
+        <nav>
+            <a href="perfil_empresa.html">Perfil Empresa</a>
+            <a href="ofertas_lista.html">Mis Ofertas</a>
+            <a href="postulaciones_empresa.html">Postulantes</a>
+            <a href="entrevistas_lista.html">Entrevistas</a>
+            <a href="evaluacion_form.html">Evaluación</a>
+            <a href="login.html">Salir</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1>Agendamiento de Entrevista y Evaluación de Candidato</h1>
+            <div>
+                <a href="entrevistas_lista.html" class="btn btn-outline-secondary">← Volver al Listado</a>
+            </div>
+        </div>
+
+        <div id="mensaje"></div>
+
+        <!-- Agendamiento de entrevista -->
+        <section id="agendar">
+            <h2>Agendamiento de Entrevista</h2>
+            <p class="text-muted mb-4">Configura entrevistas sincrónicas (Teams/Zoom) o presenciales junto con sus fechas clave.</p>
+
+            <form id="formEntrevista" class="row g-3">
+                <div class="col-md-6">
+                    <label for="candidato" class="form-label"><strong>Candidato y Vacante</strong></label>
+                    <input type="text" id="candidato" class="form-control" placeholder="Ej. Andrea Mora - Desarrollador Web Junior">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="reclutador" class="form-label"><strong>Reclutador Asignado</strong></label>
+                    <select id="reclutador" class="form-select">
+                        <option value="">Seleccione un reclutador...</option>
+                        <option value="Valeria Mendoza">Valeria Mendoza - Talent Acquisition</option>
+                        <option value="Carlos Cevallos">Carlos Cevallos - Líder Técnico</option>
+                        <option value="Diana Vera">Diana Vera - RR. HH. Corporativo</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="modalidad" class="form-label"><strong>Modalidad</strong></label>
+                    <select id="modalidad" class="form-select">
+                        <option value="Sincrónica">Sincrónica (Teams / Zoom)</option>
+                        <option value="Presencial">Presencial</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="fechaEntrevista" class="form-label"><strong>Fecha Clave de Entrevista</strong></label>
+                    <input type="date" id="fechaEntrevista" class="form-control">
+                </div>
+
+                <div class="col-md-4">
+                    <label for="fechaLimite" class="form-label"><strong>Fecha Límite de Evaluación</strong></label>
+                    <input type="date" id="fechaLimite" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="enlaceReunion" class="form-label"><strong>Enlace de Reunión (Teams / Zoom)</strong></label>
+                    <input type="url" id="enlaceReunion" class="form-control" placeholder="https://teams.microsoft.com/... o https://zoom.us/...">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="sedePresencial" class="form-label"><strong>Sede / Sala Presencial</strong></label>
+                    <input type="text" id="sedePresencial" class="form-control" placeholder="Ej. Campus Universitario - Edificio Central, Sala 204">
+                </div>
+
+                <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-primary">Guardar Entrevista</button>
+                    <button type="button" id="btnBorradorEntrevista" class="btn btn-secondary">Guardar como Borrador</button>
+                    <a href="entrevistas_lista.html" class="btn btn-danger">Cancelar</a>
+                </div>
+            </form>
+        </section>
+
+        <!-- Formulario estandarizado de evaluación de desempeño -->
+        <section id="evaluacion">
+            <h2>Evaluación de Desempeño del Candidato</h2>
+            <p class="text-muted mb-4">Califica cada criterio de evaluación, registra comentarios y define el dictamen final.</p>
+
+            <form id="formEvaluacion" class="row g-3">
+                <div class="col-md-6">
+                    <label for="candEvaluar" class="form-label"><strong>Candidato Evaluado</strong></label>
+                    <select id="candEvaluar" class="form-select">
+                        <option value="Andrea Mora">Andrea Mora - Desarrollador Web Junior</option>
+                        <option value="Juan Pérez">Juan Pérez - Desarrollador Web Junior</option>
+                        <option value="Sofía Cedeño">Sofía Cedeño - Desarrollador Web Junior</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="dictamen" class="form-label"><strong>Dictamen Final</strong></label>
+                    <select id="dictamen" class="form-select">
+                        <option value="">Seleccione un dictamen...</option>
+                        <option value="Apto para Terna">Apto para Terna</option>
+                        <option value="En Observación">En Observación</option>
+                        <option value="No Apto">No Apto</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="crit1" class="form-label"><strong>Dominio Técnico (1-10)</strong></label>
+                    <input type="number" id="crit1" class="form-control" min="1" max="10" step="0.5" placeholder="Ej. 8.5">
+                </div>
+
+                <div class="col-md-3">
+                    <label for="crit2" class="form-label"><strong>Resolución Problemas (1-10)</strong></label>
+                    <input type="number" id="crit2" class="form-control" min="1" max="10" step="0.5" placeholder="Ej. 8.0">
+                </div>
+
+                <div class="col-md-3">
+                    <label for="crit3" class="form-label"><strong>Comunicación (1-10)</strong></label>
+                    <input type="number" id="crit3" class="form-control" min="1" max="10" step="0.5" placeholder="Ej. 9.0">
+                </div>
+
+                <div class="col-md-3">
+                    <label for="crit4" class="form-label"><strong>Alineación al Rol (1-10)</strong></label>
+                    <input type="number" id="crit4" class="form-control" min="1" max="10" step="0.5" placeholder="Ej. 8.5">
+                </div>
+
+                <div class="col-12">
+                    <label for="comentarios" class="form-label"><strong>Comentarios y Evidencias del Reclutador</strong></label>
+                    <textarea id="comentarios" class="form-control" rows="4" placeholder="Escribe fortalezas técnicas, actitud, comunicación y observaciones de la entrevista..."></textarea>
+                </div>
+
+                <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-primary">Guardar Evaluación</button>
+                    <button type="reset" class="btn btn-secondary">Limpiar Campos</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Formulario 1: Agendamiento de Entrevista
+        document.getElementById('formEntrevista').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const candidato = document.getElementById('candidato').value.trim();
+            const reclutador = document.getElementById('reclutador').value;
+            const modalidad = document.getElementById('modalidad').value;
+            const fechaEntrevista = document.getElementById('fechaEntrevista').value;
+            const fechaLimite = document.getElementById('fechaLimite').value;
+            const enlaceReunion = document.getElementById('enlaceReunion').value.trim();
+            const sedePresencial = document.getElementById('sedePresencial').value.trim();
+
+            if (!candidato || !reclutador || !fechaEntrevista || !fechaLimite) {
+                mostrarMensaje('Por favor, completa todos los campos obligatorios y las fechas clave.', 'danger');
+                return;
+            }
+
+            if (fechaLimite < fechaEntrevista) {
+                mostrarMensaje('La fecha límite de evaluación no puede ser anterior a la fecha de entrevista.', 'danger');
+                return;
+            }
+
+            if (modalidad === 'Sincrónica' && !enlaceReunion) {
+                mostrarMensaje('Por favor, ingresa el enlace de Teams o Zoom para la entrevista sincrónica.', 'warning');
+                return;
+            }
+
+            if (modalidad === 'Presencial' && !sedePresencial) {
+                mostrarMensaje('Por favor, indica la sede o sala para la entrevista presencial.', 'warning');
+                return;
+            }
+
+            mostrarMensaje('Entrevista agendada con éxito.', 'success');
+            document.getElementById('formEntrevista').reset();
+        });
+
+        // Botón Borrador en Entrevista
+        document.getElementById('btnBorradorEntrevista').addEventListener('click', function () {
+            const candidato = document.getElementById('candidato').value.trim();
+
+            if (!candidato) {
+                mostrarMensaje('Por favor, ingresa al menos el candidato y vacante para guardarlo como borrador.', 'warning');
+                return;
+            }
+
+            mostrarMensaje('Entrevista guardada como borrador.', 'secondary');
+            document.getElementById('formEntrevista').reset();
+        });
+
+        // Formulario 2: Evaluación de Desempeño
+        document.getElementById('formEvaluacion').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const dictamen = document.getElementById('dictamen').value;
+            const crit1 = parseFloat(document.getElementById('crit1').value);
+            const crit2 = parseFloat(document.getElementById('crit2').value);
+            const crit3 = parseFloat(document.getElementById('crit3').value);
+            const crit4 = parseFloat(document.getElementById('crit4').value);
+            const comentarios = document.getElementById('comentarios').value.trim();
+
+            if (!dictamen || !comentarios || isNaN(crit1) || isNaN(crit2) || isNaN(crit3) || isNaN(crit4)) {
+                mostrarMensaje('Por favor, completa todas las calificaciones (1 a 10), los comentarios y el dictamen final.', 'danger');
+                return;
+            }
+
+            if (crit1 < 1 || crit1 > 10 || crit2 < 1 || crit2 > 10 || crit3 < 1 || crit3 > 10 || crit4 < 1 || crit4 > 10) {
+                mostrarMensaje('Las calificaciones por competencia deben estar entre 1 y 10.', 'warning');
+                return;
+            }
+
+            const promedio = ((crit1 + crit2 + crit3 + crit4) / 4).toFixed(2);
+            mostrarMensaje(`Evaluación registrada con éxito. Puntaje promedio: <strong>${promedio} / 10</strong>.`, 'success');
+            document.getElementById('formEvaluacion').reset();
+        });
+
+        function mostrarMensaje(mensaje, tipo) {
+            const mensajeDiv = document.getElementById('mensaje');
+            mensajeDiv.innerHTML = mensaje;
+            mensajeDiv.className = `alert alert-${tipo}`;
+        }
+    </script>
+
+</body>
+
+</html>

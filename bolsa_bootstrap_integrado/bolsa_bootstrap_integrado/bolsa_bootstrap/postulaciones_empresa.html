@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <title>Postulantes - Bolsa de Empleo Universitaria</title>
+</head>
+
+<body>
+
+    <header>
+        <h2>Bolsa de Empleo Universitaria</h2>
+        <nav>
+            <a href="perfil_empresa.html">Perfil Empresa</a>
+            <a href="ofertas_lista.html">Mis Ofertas</a>
+            <a href="postulaciones_empresa.html">Postulantes</a>
+            <a href="entrevistas_lista.html">Entrevistas</a>
+            <a href="evaluacion_form.html">Evaluación</a>
+            <a href="login.html">Salir</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1>Postulantes de la Oferta</h1>
+            <a href="ofertas_lista.html" class="btn btn-outline-secondary">← Volver a Mis Ofertas</a>
+        </div>
+
+        <section>
+            <h2>Desarrollador Web Junior</h2>
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>No.</th>
+                            <th>Candidato</th>
+                            <th>Carrera</th>
+                            <th>Estado Actual</th>
+                            <th>Cambiar Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Andrea Mora</td>
+                            <td>Ing. Software</td>
+                            <td><span class="badge bg-primary">En Entrevista</span></td>
+                            <td>
+                                <select class="form-select form-select-sm">
+                                    <option>Recibida</option>
+                                    <option>En Revisión</option>
+                                    <option>Preseleccionado</option>
+                                    <option selected>En Entrevista</option>
+                                    <option>Finalista</option>
+                                    <option>Rechazado</option>
+                                </select>
+                            </td>
+                            <td class="acciones">
+                                <button type="button" class="btn btn-sm btn-warning">Actualizar</button>
+                                <a href="entrevistas_form.html" class="btn btn-sm">Agendar Entrevista</a>
+                                <a href="evaluacion_form.html" class="btn btn-sm">Evaluar</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Juan Pérez</td>
+                            <td>Ing. Software</td>
+                            <td><span class="badge bg-success">Finalista</span></td>
+                            <td>
+                                <select class="form-select form-select-sm">
+                                    <option>Recibida</option>
+                                    <option>En Revisión</option>
+                                    <option>Preseleccionado</option>
+                                    <option>En Entrevista</option>
+                                    <option selected>Finalista</option>
+                                    <option>Rechazado</option>
+                                </select>
+                            </td>
+                            <td class="acciones">
+                                <button type="button" class="btn btn-sm btn-warning">Actualizar</button>
+                                <a href="entrevistas_form.html" class="btn btn-sm">Agendar Entrevista</a>
+                                <a href="evaluacion_form.html" class="btn btn-sm">Evaluar</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Sofía Cedeño</td>
+                            <td>Sistemas</td>
+                            <td><span class="badge bg-info">Preseleccionado</span></td>
+                            <td>
+                                <select class="form-select form-select-sm">
+                                    <option>Recibida</option>
+                                    <option>En Revisión</option>
+                                    <option selected>Preseleccionado</option>
+                                    <option>En Entrevista</option>
+                                    <option>Finalista</option>
+                                    <option>Rechazado</option>
+                                </select>
+                            </td>
+                            <td class="acciones">
+                                <button type="button" class="btn btn-sm btn-warning">Actualizar</button>
+                                <a href="entrevistas_form.html" class="btn btn-sm">Agendar Entrevista</a>
+                                <a href="evaluacion_form.html" class="btn btn-sm">Evaluar</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Enviar Mensaje al Postulante</h2>
+            <div id="mensajeAlerta"></div>
+            <form id="formMensaje" class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label"><strong>Candidato</strong></label>
+                    <select id="candidatoMensaje" class="form-select">
+                        <option value="">Selecciona un candidato</option>
+                        <option>Andrea Mora</option>
+                        <option>Juan Pérez</option>
+                        <option>Sofía Cedeño</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label"><strong>Mensaje</strong></label>
+                    <textarea id="textoMensaje" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">Enviar y Notificar</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.getElementById('formMensaje').addEventListener('submit', function (event) {
+            event.preventDefault(); // Evita el envío del formulario
+
+            const candidato = document.getElementById('candidatoMensaje').value.trim();
+            const texto = document.getElementById('textoMensaje').value.trim();
+
+            // Validaciones
+            if (!candidato || !texto) {
+                mostrarMensaje('Por favor, selecciona un candidato e ingresa el mensaje a enviar.', 'danger');
+                return;
+            }
+
+            // Éxito
+            mostrarMensaje('Mensaje enviado y notificado con éxito a ' + candidato + '.', 'success');
+        });
+
+        function mostrarMensaje(mensaje, tipo) {
+            const mensajeDiv = document.getElementById('mensajeAlerta');
+            mensajeDiv.innerHTML = mensaje;
+            mensajeDiv.className = `alert alert-${tipo} mb-3`;
+        }
+    </script>
+</body>
+
+</html>

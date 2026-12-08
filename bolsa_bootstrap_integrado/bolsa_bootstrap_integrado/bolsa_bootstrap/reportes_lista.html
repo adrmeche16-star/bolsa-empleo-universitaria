@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <title>Reportes - Bolsa de Empleo Universitaria</title>
+</head>
+
+<body>
+
+    <header>
+        <h2>Bolsa de Empleo Universitaria</h2>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="usuarios_lista.html">Usuarios</a>
+            <a href="reportes_lista.html">Reportes</a>
+            <a href="auditoria_lista.html">Auditoría</a>
+            <a href="login.html">Salir</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1>Reportes Exportables</h1>
+            <a href="dashboard.html" class="btn btn-outline-secondary">← Volver al Dashboard</a>
+        </div>
+
+        <section>
+            <h2>Generar Reporte</h2>
+            <form class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Tipo de Reporte</label>
+                    <select class="form-select"><option>Inserción laboral</option><option>Ofertas y postulaciones</option><option>Actividad de empresas</option></select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Facultad</label>
+                    <select class="form-select"><option>Todas</option><option>Ingeniería</option><option>Ciencias Administrativas</option></select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Carrera</label>
+                    <select class="form-select"><option>Todas</option><option>Ingeniería en Software</option><option>Administración</option></select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Empresa</label>
+                    <select class="form-select"><option>Todas</option><option>TechNova S.A.</option><option>Grupo Andino</option></select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Desde</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Hasta</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-primary">Generar Reporte</button>
+                    <button type="button" class="btn btn-success">Exportar Excel</button>
+                    <button type="button" class="btn btn-secondary">Exportar PDF</button>
+                </div>
+            </form>
+        </section>
+
+        <section>
+            <h2>Reportes Generados</h2>
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr><th>No.</th><th>Nombre</th><th>Fecha</th><th>Acciones</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td><td>Empleabilidad 2026</td><td>20/11/2026</td>
+                            <td class="acciones">
+                                <a href="dashboard.html" class="btn btn-sm">Ver</a>
+                                <button type="button" class="btn btn-sm btn-danger">Eliminar</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td><td>Ofertas por Empresa</td><td>10/11/2026</td>
+                            <td class="acciones">
+                                <a href="dashboard.html" class="btn btn-sm">Ver</a>
+                                <button type="button" class="btn btn-sm btn-danger">Eliminar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <title>Detalle de Entrevista - Bolsa de Empleo Universitaria</title>
+</head>
+
+<body>
+
+    <header>
+        <h2>Bolsa de Empleo Universitaria</h2>
+        <nav>
+            <a href="perfil_empresa.html">Perfil Empresa</a>
+            <a href="ofertas_lista.html">Mis Ofertas</a>
+            <a href="postulaciones_empresa.html">Postulantes</a>
+            <a href="entrevistas_lista.html">Entrevistas</a>
+            <a href="evaluacion_form.html">Evaluación</a>
+            <a href="login.html">Salir</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1>Detalle de Entrevista y Evaluación</h1>
+            <a href="entrevistas_lista.html" class="btn btn-outline-secondary">← Volver al Listado</a>
+        </div>
+
+        <section>
+            <div id="mensaje" class="mb-3"></div>
+
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <h2>Andrea Mora — Desarrollador Web Junior</h2>
+                    <p class="text-muted mb-0">Reclutador: Valeria Mendoza (Talent Acquisition) | Clasificación Empresa: Prioritario</p>
+                </div>
+                <span id="estadoDictamen" class="badge bg-success">Apto para Terna</span>
+            </div>
+
+            <hr>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-3">
+                    <strong>Modalidad:</strong><br>
+                    <span>Sincrónica (Teams)</span>
+                </div>
+                <div class="col-md-3">
+                    <strong>Fecha Entrevista:</strong><br>
+                    <span>26/11/2026 - 10:00</span>
+                </div>
+                <div class="col-md-3">
+                    <strong>Fecha Límite Eval.:</strong><br>
+                    <span>27/11/2026</span>
+                </div>
+                <div class="col-md-3">
+                    <strong>Puntaje Promedio:</strong><br>
+                    <span>8.8 / 10</span>
+                </div>
+            </div>
+
+            <p class="mb-3">
+                <strong>Enlace / Sede:</strong> <span>https://teams.microsoft.com/l/meetup-join/ejemplo-g03</span>
+            </p>
+
+            <hr>
+
+            <h3>Criterios Evaluados y Observaciones</h3>
+            <ul>
+                <li><strong>Dominio Técnico:</strong> 9.0 / 10</li>
+                <li><strong>Resolución de Problemas:</strong> 8.5 / 10</li>
+                <li><strong>Comunicación:</strong> 9.0 / 10</li>
+                <li><strong>Alineación al Rol:</strong> 8.7 / 10</li>
+            </ul>
+
+            <p class="mb-2">
+                <strong>Comentarios del Reclutador:</strong> Excelente dominio de fundamentos web, respuestas claras y estructuradas durante la entrevista técnica.
+            </p>
+            <p class="mb-0">
+                <strong>Observación de Empresa:</strong> Candidata prioritaria para integrar la terna final de la vacante.
+            </p>
+
+            <div class="mt-4 acciones">
+                <a href="entrevistas_form.html#evaluacion" class="btn btn-warning">Editar / Evaluar</a>
+                <button type="button" id="btnTerna" class="btn btn-secondary">Agregar a Terna Final</button>
+                <button type="button" id="btnObservacion" class="btn btn-danger">Pasar a Observación</button>
+                <a href="entrevistas_lista.html" class="btn btn-primary">Ver Todas las Entrevistas</a>
+                <a href="postulaciones_empresa.html" class="btn btn-secondary">Ver Postulantes</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.getElementById('btnTerna').addEventListener('click', function () {
+            const badge = document.getElementById('estadoDictamen');
+            badge.textContent = 'Apto para Terna';
+            badge.className = 'badge bg-success';
+            mostrarMensaje('La candidata se confirmó en la <strong>Terna Final</strong>.', 'success');
+        });
+
+        document.getElementById('btnObservacion').addEventListener('click', function () {
+            const badge = document.getElementById('estadoDictamen');
+            badge.textContent = 'En Observación';
+            badge.className = 'badge bg-warning text-dark';
+            mostrarMensaje('La candidata se marcó como <strong>En Observación</strong>.', 'warning');
+        });
+
+        function mostrarMensaje(mensaje, tipo) {
+            const mensajeDiv = document.getElementById('mensaje');
+            mensajeDiv.innerHTML = mensaje;
+            mensajeDiv.className = `alert alert-${tipo}`;
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <title>Registro - Bolsa de Empleo Universitaria</title>
+</head>
+
+<body>
+
+    <header>
+        <h2>Bolsa de Empleo Universitaria</h2>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="login.html">Iniciar Sesión</a>
+            <a href="registro.html">Registrarse</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1>Crear Cuenta</h1>
+            <a href="login.html" class="btn btn-outline-secondary">← Volver al Login</a>
+        </div>
+
+        <form id="Miformulario" class="row g-3" action="login.html">
+            <div class="col-12">
+                <div id="mensaje"></div>
+            </div>
+
+            <section>
+                <h2>Datos de la Cuenta</h2>
+                <div class="row g-3">
+                    <div class="col-md-12">
+                        <label class="form-label"><strong>Tipo de Usuario</strong></label><br>
+                        <input type="radio" name="tipo" checked> Estudiante / Graduado
+                        &nbsp;&nbsp;
+                        <input type="radio" name="tipo"> Empresa
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"><strong>Nombres</strong></label>
+                        <input type="text" id="nombre" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"><strong>Apellidos</strong></label>
+                        <input type="text" id="apellido" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="correo" class="form-label"><strong>Correo Electrónico:</strong></label>
+                        <input type="email" id="correo" name="correo" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"><strong>Teléfono</strong></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"><strong>Contraseña</strong></label>
+                        <input type="password" id="contrasena" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"><strong>Confirmar Contraseña</strong></label>
+                        <input type="password" id="confirmar_contrasena" class="form-control" required>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Datos según el Tipo de Usuario</h2>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label"><strong>Carrera (estudiantes)</strong></label>
+                        <select class="form-select">
+                            <option>Ingeniería en Software</option>
+                            <option>Sistemas de Información</option>
+                            <option>Administración</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"><strong>Razón Social (empresas)</strong></label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"><strong>RUC (empresas)</strong></label>
+                        <input type="text" class="form-control">
+                    </div>
+
+                    <div class="col-12 mt-3">
+                        <div class="form-check mb-2">
+                            <input type="checkbox" id="terminos" name="terminos" class="form-check-input" required>
+                            <label for="terminos" class="form-check-label">
+                                Acepto los 
+                                <a href="#" data-bs-toggle="modal" data-bs-target="#modalterminos">términos y condiciones</a>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-primary">Registrarme</button>
+                        <a href="login.html" class="btn btn-danger">Cancelar</a>
+                    </div>
+                </div>
+            </section>
+        </form>
+    </main>
+
+    <!-- Modal de terminos y condiciones -->
+    <div class="modal fade" id="modalterminos" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Términos y Condiciones</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p>Al registrarte, aceptas nuestros términos y condiciones.</p>
+                    <p>los datos que proporciones serán utilizados según nuestra política de privacidad.</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('Miformulario').addEventListener('submit', function(event) {
+            event.preventDefault(); // Evita el envío del formulario
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const contrasena = document.getElementById('contrasena').value.trim();
+            const confirmar_contrasena = document.getElementById('confirmar_contrasena').value.trim();
+            const terminos = document.getElementById('terminos').checked;
+
+            // Validaciones
+            if (!nombre || !correo || !contrasena || !confirmar_contrasena) {
+                mostrarMensaje('Por favor, completa todos los campos obligatorios.', 'danger');
+                return;
+            }
+
+            if (validarCorreo(correo) === false) {
+                mostrarMensaje('Por favor, ingresa un correo electrónico válido.', 'danger');
+                return;
+            }
+
+            if (contrasena !== confirmar_contrasena) {
+                mostrarMensaje('Las contraseñas no coinciden.', 'danger');
+                return;
+            }
+
+            if (!terminos) {
+                mostrarMensaje('Debes aceptar los términos y condiciones.', 'danger');
+                return;
+            }
+
+            mostrarMensaje('Registro exitoso. ¡Bienvenido, ' + nombre + '!', 'success');
+        });
+
+        function mostrarMensaje(mensaje, tipo) {
+            const mensajeDiv = document.getElementById('mensaje');
+            mensajeDiv.innerHTML = mensaje;
+            mensajeDiv.className = `alert alert-${tipo} mb-3`;
+        }
+
+        function validarCorreo(correo) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(correo);
+        }
+    </script>
+</body>
+
+</html>

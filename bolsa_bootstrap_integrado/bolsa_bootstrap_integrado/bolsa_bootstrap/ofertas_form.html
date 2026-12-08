@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <title>Formulario de Oferta - Bolsa de Empleo Universitaria</title>
+</head>
+
+<body>
+
+    <header>
+        <h2>Bolsa de Empleo Universitaria</h2>
+        <nav>
+            <a href="perfil_empresa.html">Perfil Empresa</a>
+            <a href="ofertas_lista.html">Mis Ofertas</a>
+            <a href="postulaciones_empresa.html">Postulantes</a>
+            <a href="entrevistas_lista.html">Entrevistas</a>
+            <a href="evaluacion_form.html">Evaluación</a>
+            <a href="login.html">Salir</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1>Formulario de Oferta Laboral</h1>
+            <a href="ofertas_lista.html" class="btn btn-outline-secondary">← Volver al Listado</a>
+        </div>
+
+        <section>
+            <h2>Datos de la Vacante</h2>
+            <p class="text-muted mb-4">Ingresa la información requerida para registrar o actualizar la oferta laboral en
+                la plataforma.</p>
+
+            <div id="mensaje"></div>
+
+            <form id="formOferta" class="row g-3">
+
+                <!-- Título de la oferta -->
+                <div class="col-md-8">
+                    <label for="titulo" class="form-label"><strong>Título de la Vacante</strong></label>
+                    <input type="text" id="titulo" class="form-control" placeholder="Ej. Desarrollador Web Junior">
+                </div>
+
+                <!-- Categoría del Catálogo -->
+                <div class="col-md-4">
+                    <label for="categoria" class="form-label"><strong>Categoría</strong></label>
+                    <select id="categoria" class="form-select">
+                        <option value="">Seleccione una opción...</option>
+                        <option value="Desarrollo de Software">Desarrollo de Software</option>
+                        <option value="Bases de Datos">Bases de Datos</option>
+                        <option value="Redes y Telecomunicaciones">Redes y Telecomunicaciones</option>
+                        <option value="Diseño UX/UI">Diseño UX/UI</option>
+                    </select>
+                </div>
+
+                <!-- Modalidad de Trabajo -->
+                <div class="col-md-4">
+                    <label for="modalidad" class="form-label"><strong>Modalidad de Trabajo</strong></label>
+                    <select id="modalidad" class="form-select">
+                        <option value="Presencial">Presencial</option>
+                        <option value="Híbrida">Híbrida</option>
+                        <option value="Remota">Remota</option>
+                    </select>
+                </div>
+
+                <!-- Tipo de Contrato -->
+                <div class="col-md-4">
+                    <label for="contrato" class="form-label"><strong>Tipo de Contrato / Jornada</strong></label>
+                    <select id="contrato" class="form-select">
+                        <option value="Tiempo Completo">Tiempo Completo</option>
+                        <option value="Medio Tiempo">Medio Tiempo</option>
+                        <option value="Pasantías">Pasantías / Prácticas</option>
+                    </select>
+                </div>
+
+                <!-- Ubicación -->
+                <div class="col-md-4">
+                    <label for="ubicacion" class="form-label"><strong>Ubicación</strong></label>
+                    <input type="text" id="ubicacion" class="form-control" placeholder="Ej. Guayaquil, Ecuador">
+                </div>
+
+                <!-- Rango Salarial (Mínimo - Máximo) -->
+                <div class="col-md-6">
+                    <label for="salarioMin" class="form-label"><strong>Salario Mínimo ($USD)</strong></label>
+                    <input type="number" id="salarioMin" class="form-control" placeholder="Ej. 600" min="0">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="salarioMax" class="form-label"><strong>Salario Máximo ($USD)</strong></label>
+                    <input type="number" id="salarioMax" class="form-control" placeholder="Ej. 800" min="0">
+                </div>
+
+                <!-- Perfil Requerido y Requisitos -->
+                <div class="col-12">
+                    <label for="requisitos" class="form-label"><strong>Perfil Requerido y Requisitos</strong></label>
+                    <textarea id="requisitos" class="form-control" rows="5"
+                        placeholder="Escribe aquí las competencias, habilidades técnicas (HTML, CSS, SQL, Java), carrera dirigida y experiencia deseada..."></textarea>
+                </div>
+
+                <!-- Botones de Acción CRUD -->
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-primary">Publicar Oferta</button>
+                    <button type="button" id="btnBorrador" class="btn btn-secondary">Guardar como Borrador</button>
+                    <a href="ofertas_lista.html" class="btn btn-danger">Cancelar</a>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.getElementById('formOferta').addEventListener('submit', function (event) {
+            event.preventDefault(); // Evita que se recargue la página
+
+            const titulo = document.getElementById('titulo').value.trim();
+            const categoria = document.getElementById('categoria').value;
+            const modalidad = document.getElementById('modalidad').value;
+            const contrato = document.getElementById('contrato').value;
+            const ubicacion = document.getElementById('ubicacion').value.trim();
+            const salarioMin = document.getElementById('salarioMin').value.trim();
+            const salarioMax = document.getElementById('salarioMax').value.trim();
+            const requisitos = document.getElementById('requisitos').value.trim();
+
+            // Validación de campos obligatorios
+            if (!titulo || !categoria || !modalidad || !contrato || !ubicacion || !requisitos) {
+                mostrarMensaje('Por favor, completa todos los campos obligatorios.', 'danger');
+                return;
+            }
+
+            // Validación de rango salarial coherente
+            if (salarioMin && salarioMax && parseFloat(salarioMin) > parseFloat(salarioMax)) {
+                mostrarMensaje('El salario mínimo no puede ser mayor que el salario máximo.', 'danger');
+                return;
+            }
+
+            mostrarMensaje('Oferta registrada con éxito', 'success');
+            document.getElementById('formOferta').reset();
+        });
+
+        // Evento para el botón "Guardar como Borrador"
+        document.getElementById('btnBorrador').addEventListener('click', function () {
+            const titulo = document.getElementById('titulo').value.trim();
+            const salarioMin = document.getElementById('salarioMin').value.trim();
+            const salarioMax = document.getElementById('salarioMax').value.trim();
+
+            if (!titulo) {
+                mostrarMensaje('Por favor, ingresa al menos el título de la vacante para guardarla como borrador.', 'warning');
+                return;
+            }
+
+            if (salarioMin && salarioMax && parseFloat(salarioMin) > parseFloat(salarioMax)) {
+                mostrarMensaje('El salario mínimo no puede ser mayor que el salario máximo.', 'danger');
+                return;
+            }
+
+            mostrarMensaje('Oferta guardada como borrador', 'secondary');
+            document.getElementById('formOferta').reset();
+        });
+
+        // Función para mostrar alertas con clases de Bootstrap
+        function mostrarMensaje(mensaje, tipo) {
+            const mensajeDiv = document.getElementById('mensaje');
+            mensajeDiv.innerHTML = mensaje;
+            mensajeDiv.className = `alert alert-${tipo}`;
+        }
+    </script>
+
+</body>
+
+</html>

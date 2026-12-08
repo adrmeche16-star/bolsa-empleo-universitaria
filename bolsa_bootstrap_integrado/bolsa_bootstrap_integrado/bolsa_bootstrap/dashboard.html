@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <title>Dashboard - Bolsa de Empleo Universitaria</title>
+</head>
+
+<body>
+
+    <header>
+        <h2>Bolsa de Empleo Universitaria</h2>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="usuarios_lista.html">Usuarios</a>
+            <a href="reportes_lista.html">Reportes</a>
+            <a href="auditoria_lista.html">Auditoría</a>
+            <a href="login.html">Salir</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1>Dashboard Administrativo</h1>
+            <a href="reportes_lista.html" class="btn btn-primary">Generar Reportes</a>
+        </div>
+
+        <section>
+            <h2>Indicadores Principales</h2>
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr><th>Indicador</th><th>Valor</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Tasa de inserción laboral</td><td>68%</td></tr>
+                        <tr><td>Ofertas activas</td><td>320</td></tr>
+                        <tr><td>Postulaciones totales</td><td>1845</td></tr>
+                        <tr><td>Empresas activas</td><td>85</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Inserción Laboral por Carrera</h2>
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr><th>Carrera</th><th>Graduados</th><th>Empleados</th><th>Porcentaje</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Ingeniería en Software</td><td>100</td><td>82</td><td>82%</td></tr>
+                        <tr><td>Administración</td><td>80</td><td>52</td><td>65%</td></tr>
+                        <tr><td>Contabilidad</td><td>60</td><td>36</td><td>60%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="acciones mt-3">
+                <a href="usuarios_lista.html" class="btn btn-sm">Gestionar Usuarios</a>
+                <a href="auditoria_lista.html" class="btn btn-sm">Ver Auditoría</a>
+                <a href="entrevistas_lista.html" class="btn btn-sm">Ver Entrevistas</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

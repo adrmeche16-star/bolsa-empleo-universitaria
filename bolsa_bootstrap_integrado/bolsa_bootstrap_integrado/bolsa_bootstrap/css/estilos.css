@@ -1,0 +1,122 @@
+body {
+  background-color: #f4f6f9;
+  color: #212529;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+/* Encabezado con mejor presencia */
+header {
+  background: linear-gradient(90deg, #0f172a, #1e3a8a);
+  color: #ffffff;
+  padding: 18px 30px;
+  border-bottom: 4px solid #0d6efd;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+header h2 {
+  color: #ffffff;
+  margin: 0 0 10px 0;
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+main {
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+section {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* Títulos principales y de secciones acorde al azul marino del diseño */
+h1, h2, h3 {
+  color: #1e3a8a;
+  margin-top: 0;
+}
+
+section h2 {
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+}
+
+/* Tabla con borde suave, sin color azul en las líneas y con sombra */
+table {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #dee2e6 !important;
+  border-collapse: collapse;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+th, td {
+  vertical-align: middle;
+  border: 1px solid #dee2e6 !important;
+}
+
+/* Todos los botones de acción en un mismo azul marino */
+.acciones a,
+.acciones button {
+  background-color: #0f172a !important;
+  border-color: #0f172a !important;
+  color: #ffffff !important;
+  margin-right: 4px;
+  margin-bottom: 4px;
+}
+
+.acciones a:hover,
+.acciones button:hover {
+  background-color: #1e3a8a !important;
+  border-color: #1e3a8a !important;
+  color: #ffffff !important;
+}
+
+
+/* ==========================================================
+   Módulo Entrevistas (integrado desde Modulo_4)
+   Bloque aditivo: no redefine ninguna regla existente.
+   Nota: los colores de .acciones del módulo (#020817 / #1f2534)
+   no se incorporaron para conservar los del resto del sitio.
+   ========================================================== */
+
+/* Enlaces largos (Teams / Zoom) dentro de tablas no desbordan en móvil */
+.entrevistas-enlace {
+  word-break: break-all;
+}
+
+/* Mensajes de retroalimentación de los formularios: ocultos mientras están vacíos */
+#mensaje:empty {
+  display: none;
+}
+
+/* Al navegar a #agendar / #evaluacion la sección no queda pegada al borde */
+section[id] {
+  scroll-margin-top: 20px;
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <title>Auditoría - Bolsa de Empleo Universitaria</title>
+</head>
+
+<body>
+
+    <header>
+        <h2>Bolsa de Empleo Universitaria</h2>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="usuarios_lista.html">Usuarios</a>
+            <a href="reportes_lista.html">Reportes</a>
+            <a href="auditoria_lista.html">Auditoría</a>
+            <a href="login.html">Salir</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1>Auditoría del Sistema</h1>
+            <a href="dashboard.html" class="btn btn-outline-secondary">← Volver al Dashboard</a>
+        </div>
+
+        <section>
+            <h2>Filtros de Actividad</h2>
+            <form class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Usuario</label>
+                    <input type="text" class="form-control" placeholder="Correo del usuario">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Acción</label>
+                    <select class="form-select"><option>Todas</option><option>Inicio de sesión</option><option>Crear</option><option>Editar</option><option>Eliminar</option></select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Fecha</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-secondary">Filtrar</button>
+                    <button type="reset" class="btn btn-outline-secondary">Limpiar</button>
+                </div>
+            </form>
+        </section>
+
+        <section>
+            <h2>Registro de Actividad</h2>
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr><th>Fecha y Hora</th><th>Usuario</th><th>Acción</th><th>Módulo</th><th>Resultado</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>24/11/2026 15:42</td><td>rrhh@technova.ec</td><td>Crear oferta</td><td>Ofertas</td><td><span class="badge bg-success">Éxito</span></td></tr>
+                        <tr><td>24/11/2026 14:10</td><td>andrea.mora@universidad.edu.ec</td><td>Postular</td><td>Postulaciones</td><td><span class="badge bg-success">Éxito</span></td></tr>
+                        <tr><td>24/11/2026 11:05</td><td>talento@andino.com</td><td>Inicio de sesión</td><td>Autenticación</td><td><span class="badge bg-danger">Fallido</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
