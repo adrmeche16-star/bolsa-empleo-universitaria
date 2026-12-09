@@ -96,15 +96,7 @@ th, td {
   background-color: #1e3a8a !important;
   border-color: #1e3a8a !important;
   color: #ffffff !important;
-}
-
-
-/* ==========================================================
-   Módulo Entrevistas (integrado desde Modulo_4)
-   Bloque aditivo: no redefine ninguna regla existente.
-   Nota: los colores de .acciones del módulo (#020817 / #1f2534)
-   no se incorporaron para conservar los del resto del sitio.
-   ========================================================== */
+} 
 
 /* Enlaces largos (Teams / Zoom) dentro de tablas no desbordan en móvil */
 .entrevistas-enlace {
